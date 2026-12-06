@@ -1,0 +1,2 @@
+{"farm_id": "F001", "village_code": 507241, "soil_ph": 6.84, "soil_moisture": 36, "source": "simulated_iot", "provenance": "simulated_iot", "train_eligible": false, "ingested_at_utc": "2026-12-05T07:42:20.387450+00:00"}
+{"farm_id": "F001", "village_code": 507241, "soil_ph": 6.84, "soil_moisture": 36, "source": "simulated_iot", "provenance": "simulated_iot", "train_eligible": false, "ingested_at_utc": "2026-12-05T07:42:33.541669+00:00"}

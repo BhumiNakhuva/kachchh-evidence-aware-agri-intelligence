@@ -1,0 +1,6 @@
+Representation,Features,Test RMSE,Test MAE,Test R2
+Linear Baseline (S0),12,0.0,0.0,1.0
+Linear Baseline (S1),19,0.0,0.0,1.0
+RF: S0 (Direct semantic),12,1.2164,0.809,0.2251
+RF: S1 (Semantic + quality),19,1.2234,0.8152,0.2146
+RF: S2 (Evidence-aware context),25,1.2245,0.8167,0.2116

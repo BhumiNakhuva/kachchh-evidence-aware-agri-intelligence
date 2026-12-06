@@ -1,0 +1,29 @@
+[
+  {
+    "id": "mqtt_in_kachchh",
+    "type": "mqtt in",
+    "name": "Wokwi ESP32 Soil Stream",
+    "topic": "kachchh/agri/sensors/F001",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "hivemq_broker",
+    "wires": [
+      [
+        "http_post_fastapi"
+      ]
+    ]
+  },
+  {
+    "id": "http_post_fastapi",
+    "type": "http request",
+    "name": "Forward to FastAPI Evidence Ingest",
+    "method": "POST",
+    "ret": "obj",
+    "url": "http://127.0.0.1:8000/ingest/iot",
+    "wires": [
+      [
+        "debug_out"
+      ]
+    ]
+  }
+]

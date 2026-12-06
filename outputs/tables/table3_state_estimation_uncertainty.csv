@@ -1,0 +1,4 @@
+Representation,Mean Predictive SD,Mean Latent Error,Spearman Uncertainty-Error
+RF: S0 (Direct semantic),0.6492,2.8208,0.759
+RF: S1 (Semantic + quality),0.6501,2.8411,0.7663
+RF: S2 (Evidence-aware context),0.6518,2.8444,0.7666
