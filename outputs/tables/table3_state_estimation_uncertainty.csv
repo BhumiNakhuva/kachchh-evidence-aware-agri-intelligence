@@ -1,4 +1,5 @@
-Representation,Mean Predictive SD,Mean Latent Error,Spearman Uncertainty-Error
-RF: S0 (Direct semantic),0.6492,2.8208,0.759
-RF: S1 (Semantic + quality),0.6501,2.8411,0.7663
-RF: S2 (Evidence-aware context),0.6518,2.8444,0.7666
+Quartile,Villages,Mean_Uncertainty,Mean_RMSE,Spearman_rho
+Q1 (Lowest),220,0.4771379036952513,0.2833089163186322,0.8266
+Q2,219,0.6486293644221824,0.49024449140982296,0.8266
+Q3,219,0.8137694196723495,0.7729981121078852,0.8266
+Q4 (Highest),219,1.0435715384371713,1.101413163592417,0.8266
