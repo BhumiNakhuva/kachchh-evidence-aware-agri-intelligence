@@ -1,6 +1,16 @@
-Representation,Features,Test RMSE,Test MAE,Test R2
-Linear Baseline (S0),12,0.6609,0.405,0.7564
-Linear Baseline (S1),19,0.7923,0.5737,0.6043
-RF: S0 (Direct semantic),12,0.7263,0.5379,0.5799
-RF: S1 (Semantic + quality),19,0.7618,0.5441,0.5744
-RF: S2 (Evidence-aware context),25,0.7812,0.5545,0.5605
+Regime,Method,Features,Test RMSE,Test MAE,Test R2,Mean Euclidean Norm
+Clean (Uncorrupted),Direct / Impute + PCA (S0),12,0.0,0.0,1.0,0.0
+Clean (Uncorrupted),Linear OLS (S0),12,0.0,0.0,1.0,0.0
+Clean (Uncorrupted),RF: S0 (Direct semantic),12,1.2164,0.809,0.2251,2.8208
+Clean (Uncorrupted),RF: S1 (Semantic + quality),19,1.2234,0.8152,0.2146,2.8411
+Clean (Uncorrupted),RF: S2 (Evidence-aware context),25,1.2245,0.8167,0.2116,2.8444
+Masked (20% Missing),Direct / Impute + PCA (S0),12,0.7506,0.3884,0.7216,1.4175
+Masked (20% Missing),Linear OLS (S0),12,0.752,0.3999,0.7146,1.4569
+Masked (20% Missing),RF: S0 (Direct semantic),12,1.4005,0.9384,0.0051,3.2835
+Masked (20% Missing),RF: S1 (Semantic + quality),19,1.4076,0.9455,-0.0042,3.3117
+Masked (20% Missing),RF: S2 (Evidence-aware context),25,1.4085,0.9468,-0.0068,3.3143
+Masked + Perturbed (20% + sigma=0.10),Direct / Impute + PCA (S0),12,4.4526,3.5945,-14.0788,12.4926
+Masked + Perturbed (20% + sigma=0.10),Linear OLS (S0),12,1.6982,1.2042,-0.4656,4.1939
+Masked + Perturbed (20% + sigma=0.10),RF: S0 (Direct semantic),12,1.7042,1.2162,-0.494,4.2181
+Masked + Perturbed (20% + sigma=0.10),RF: S1 (Semantic + quality),19,1.7032,1.2101,-0.5168,4.247
+Masked + Perturbed (20% + sigma=0.10),RF: S2 (Evidence-aware context),25,1.7005,1.2197,-0.5292,4.2538

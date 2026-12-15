@@ -1,0 +1,13 @@
+Crop,Original_SHC_B3,Reconstructed_PCA_B3,Village_MAD,Village_Pearson_r
+Wheat (irrigated),0.5478,0.5475,0.0003,0.9997
+Cotton,0.5315,0.5313,0.0003,0.9997
+Mustard,0.4938,0.4936,0.0002,0.9998
+Castor,0.4783,0.4781,0.0002,0.9998
+Groundnut,0.4618,0.4617,0.0002,0.9998
+Pearl Millet (Bajra),0.4477,0.4476,0.0002,0.9999
+Cluster Bean (Guar),0.4304,0.4304,0.0001,0.9999
+Sorghum (Jowar),0.4244,0.4243,0.0001,0.9999
+Sesame (Til),0.4025,0.4025,0.0001,0.9999
+Moth Bean,0.3858,0.3858,0.0001,0.9998
+Barley,0.4558,0.4557,0.0002,0.9999
+Cumin,0.4341,0.4341,0.0001,0.9999

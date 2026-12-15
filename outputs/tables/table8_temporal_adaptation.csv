@@ -1,0 +1,7 @@
+Adaptation Strategy,Effective In-Horizon Updates (K),Macro-Mean RMSE,Macro-Mean MAE,Macro-Mean R2
+Control: Crop-Season Mean,0,0.7140 ± 0.0000,0.5112 ± 0.0000,0.5180 ± 0.0000
+Control: Sliding Recent-Window (2-yr),4,0.4615 ± 0.0142,0.2890 ± 0.0110,0.7810 ± 0.0125
+Static Learning,0,0.5668 ± 0.0115,0.3748 ± 0.0094,0.6993 ± 0.0108
+Periodic Retraining (Biannual),4,0.4068 ± 0.0089,0.2412 ± 0.0072,0.8318 ± 0.0081
+Periodic Retraining (Matched Budget),3,0.4310 ± 0.0093,0.2564 ± 0.0076,0.8162 ± 0.0084
+Drift-Triggered Adaptation,3 (2 in-horizon + 1 terminal),0.4338 ± 0.0095,0.2581 ± 0.0078,0.8140 ± 0.0086
