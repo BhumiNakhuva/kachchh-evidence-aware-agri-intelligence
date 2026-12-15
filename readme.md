@@ -1,55 +1,93 @@
 # An Evidence-Aware Adaptive Framework for Multi-Source Agricultural State Estimation and Explainable Crop Suitability Under Temporal Drift
 
-Official reproducibility repository for the *International Journal of Intelligent Engineering and Systems (IJIES)* study evaluating semantic data harmonization, uncertainty-aware agricultural state estimation, explainable crop-suitability screening, and prequential temporal drift adaptation in **Kachchh, Gujarat, India**.
+Official code, harmonized audit artifacts, and reproducible evaluation notebooks accompanying the manuscript submitted to the *International Journal of Intelligent Engineering and Systems (IJIES)*:
+
+> **Title:** An Evidence-Aware Adaptive Framework for Multi-Source Agricultural State Estimation and Explainable Crop Suitability Under Temporal Drift  
+> **Authors:** Bhumi H. Nakhuva, Harikrishna B. Jethva  
+> **Target Region:** Kachchh District, Gujarat, India (Agro-Climatic Zone-V, North-West Arid Zone)
+
+---
 
 ## Repository Structure
 
 ```text
-├── notebooks/
-│   ├── 01_Data_Harmonization_and_State_Estimation.ipynb   # Objective 1 & Objective 2
-│   └── 02_Crop_Suitability_and_Temporal_Adaptation.ipynb  # Objective 3 & Objective 4
-├── iot_pipeline/
-│   ├── wokwi_esp32.ino        # ESP32 virtual sensor MQTT publisher
-│   ├── diagram.json           # Wokwi ESP32 + dual potentiometer circuit diagram
-│   ├── nodered_flow.json      # Node-RED MQTT-to-HTTP bridge
-│   ├── fastapi_ingest.py      # Provenance-tagged FastAPI ingestion endpoint
-│   └── iot_evidence_log.jsonl # Captured live telemetry log (provenance="simulated_iot")
-├── data/
-│   └── profiles/
-│       └── crop_requirements.json   # ICAR / AAU / SDAU agronomic tier weights
-├── outputs/
-│   ├── tables/                # Reproducible CSV results matching Tables 2–6
-│   └── figures/               # High-DPI publication figures (Fig. 2 – Fig. 8)
+kachchh-evidence-aware-agri-intelligence/
+├── README.md
 ├── requirements.txt
-└── README.md
+├── notebooks/
+│   ├── 01_Data_Harmonization_and_State_Estimation.ipynb
+│   └── 02_Crop_Suitability_and_Temporal_Adaptation.ipynb
+├── data/
+│   ├── harmonized/
+│   │   ├── village_year_states_S0_S1_S2.csv
+│   │   ├── shc_soilgrids_linked_1514.csv
+│   │   ├── historical_crop_weather_280.csv
+│   │   └── historical_sequence_295.csv
+│   └── iot_simulation/
+│       └── wokwi_esp32_sample_payloads.jsonl
+└── outputs/
+    ├── tables/
+    │   ├── table2_state_estimation_performance.csv
+    │   ├── table3_state_estimation_uncertainty.csv
+    │   ├── table4_historical_crop_weather.csv
+    │   ├── table5_cohort_top_rank.csv
+    │   ├── table7_integrated_suitability.csv
+    │   ├── table8_temporal_adaptation.csv
+    │   ├── table_prequential_audit_2004_2012.csv
+    │   ├── table_reconstructed_vs_original_screening.csv
+    │   └── explanation_stability_transitions.csv
+    └── figures/
+        ├── Fig2_State_Estimation_Performance.png
+        ├── Fig3_Uncertainty_Analysis.png
+        ├── Fig4_SHC_SoilGrids_pH_Consistency.png
+        ├── Fig5_Evidence_Integration_Ablation.png
+        ├── Fig6_Crop_Suitability_Ranking.png
+        ├── Fig7_Temporal_Adaptation_Performance.png
+        └── Fig8_Explanation_Stability.png
 ```
 
-## Quick Start (Google Colab or Local Python)
+---
 
-1. **Install Dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Reproducible Pipeline Overview
 
-2. **Prepare Raw Datasets:**
-   Place the raw Kachchh Soil Health Card (`2023–2025`), Census village spatial reference, SoilGrids 2.0 (`0–15 cm`), NASA POWER daily weather (`1997–2012`, `2023–2025`), and historical crop production (`1997–2012`) files inside `data_raw/`.
+### 1. `01_Data_Harmonization_and_State_Estimation.ipynb`
+* **Semantic & Spatiotemporal Harmonization:** Aggregates $50,830$ raw Soil Health Card (SHC) categorical records across 12 soil attributes into $20,976$ village-year-nutrient groups and $1,748$ village-year states (`2023-24` and `2024-25`). Separates continuous dominant-category shares $S_0 \in [0, 1]^{12}$ from ordinal agronomic tier metadata $O_0 \in \{1, 2, 3\}^{12}$, empirical quality descriptors $Q_1\text{--}Q_7$ ($|S_1| = 19$), and SoilGrids 2.0 0–15 cm spatial context ($|S_2| = 25$).
+* **Leakage-Free State Estimation (`Table 2`, `Fig. 2`):** Fits standardization, mean imputation, and an 8-component PCA ($87.71\%$ cumulative explained variance) strictly on the `2023-24` training split ($N = 871$) and evaluates on `2024-25` ($N = 877$) across **Clean**, **20% Masked**, and **20% Masked + Perturbed ($\sigma = 0.10$)** regimes with frozen pre-mask quality descriptors.
+* **Epistemic Uncertainty (`Table 3`, `Fig. 3`):** Evaluates ensemble predictive standard deviation across 300 Random Forest trees against vector-level Euclidean reconstruction error ($\rho = 0.6673$ for $S_0$, $\rho = 0.6828$ for $S_1$, and $\rho = 0.6804$ for $S_2$).
 
-3. **Run Objective 1 & Objective 2 (`notebooks/01_Data_Harmonization_and_State_Estimation.ipynb`):**
-   * Computes within-nutrient category shares (`20,976` village-year-nutrient groups across `1,748` village-year states) and constructs feature representations `S0` (12 features), `S1` (19 features), and `S2` (25 features).
-   * Fits leak-free 8-component PCA (`86.4%` cumulative variance) strictly on `2023–24` training states (`N = 871`) and evaluates Random Forest vs. Ordinary Least Squares reconstruction on `2024–25` test states (`N = 877`, **Table 2**: `Test RMSE = 0.6843`, `Test R² = 0.5991` for `S1`).
-   * Computes ensemble predictive uncertainty and controlled `20%` masking robustness diagnostics (**Table 3**).
+### 2. `02_Crop_Suitability_and_Temporal_Adaptation.ipynb`
+* **Historical Crop–Weather Modeling (`Table 4`, `Table 5`):** Evaluates a Random Forest regressor (`n_estimators=250, max_depth=10, min_samples_leaf=3`) across $N = 280$ complete historical records ($130$ train `1997–2003` / $71$ validation `2004–2007` / $79$ test `2008–2012`) and audits top-rank cohort identification across all $M = 16$ populated `(Year, Season)` test cohorts ($13/16 = 81.25\%$ vs. $9/16 = 56.25\%$ baseline).
+* **Cross-Source pH Consistency (`Fig. 4`):** Audits village-level SHC pH categories against SoilGrids 2.0 spatial estimates across $1,514$ linked records ($65.65\%$ exact agreement, $65.73\%$ balanced accuracy).
+* **Inverse-PCA Simplex Decoding & Crop Suitability (`Table 7`, `Table 10`, `Fig. 5`, `Fig. 6`):** Verifies sequential evidence integration ($B_0 \rightarrow B_3$: $0.8189 \rightarrow 0.5350$), compares original SHC screening against inverse-PCA reconstructed states ($\text{MAD} = 0.0002$, Pearson $r = 0.9998$), and ranks 10 benchmark crops via the geometric suitability index $I(c,s,t) = \sqrt{H_c \cdot C(c,s,t)}$ (`Wheat (irrigated) = 0.5161` down to `Moth Bean = 0.1667`).
+* **Prequential Drift Adaptation & TreeSHAP Stability (`Table 8`, `Table 9`, `Fig. 7`, `Fig. 8`):** Evaluates expanding-window prequential adaptation across $N = 295$ historical records ($T_0 = 120$, $N_{\text{eval}} = 175$) using $[0,1]$-scaled multivariate Wasserstein drift detection ($\tau = 0.15$). `Drift-Triggered Adaptation (K=3)` achieves $\text{RMSE} = 0.4338$ and $R^2 = 0.8140$ ($86.6\%$ of biannual $R^2$ gain and $98.1\%$ of matched-budget $R^2$ gain), while maintaining an $L_2$-normalized Explanation Stability Index ($\text{ESI} \in [0.9177, 0.9449]$) over $100$ fixed $k$-means medoids.
 
-4. **Run Objective 3 & Objective 4 (`notebooks/02_Crop_Suitability_and_Temporal_Adaptation.ipynb`):**
-   * Trains the historical crop-weather log-yield model (`1997–2012`, **Table 4**: `81.25%` top-1 cohort ranking accuracy vs. `56.25%` baseline).
-   * Executes progressive geometric crop-suitability screening (`B0` -> `B3`), `500`-run Monte Carlo weight sensitivity audit, and `10`-crop integrated screening (**Table 5**).
-   * Evaluates prequential Wasserstein drift detection (`τ = 0.15`, `10` random seeds, **Table 6**) and fixed-medoid TreeSHAP Explanation Stability Index (`ESI`).
+---
 
-5. **Run the Virtual IoT Ingestion Pathway (`iot_pipeline/`):**
-   * Load `wokwi_esp32.ino` and `diagram.json` in [Wokwi](https://wokwi.com) to stream simulated soil pH and soil moisture payloads over MQTT.
-   * Run `uvicorn fastapi_ingest:app --host 127.0.0.1 --port 8000` to ingest incoming JSON packets tagged with `provenance="simulated_iot"` and `train_eligible=False`.
+## Quickstart
+
+### Local Execution
+```bash
+git clone https://github.com/BhumiNakhuva/kachchh-evidence-aware-agri-intelligence.git
+cd kachchh-evidence-aware-agri-intelligence
+pip install -r requirements.txt
+jupyter notebook
+```
+Run `notebooks/01_Data_Harmonization_and_State_Estimation.ipynb` followed by `notebooks/02_Crop_Suitability_and_Temporal_Adaptation.ipynb`. Both notebooks automatically resolve relative repository paths when cloned locally and fall back to Google Drive paths when run in Google Colab.
+
+### Notes on Data & Simulated IoT Telemetry
+* **Public Data Sources:** Soil Health Card (SHC) portal (Government of India), ISRIC SoilGrids 2.0 (250 m spatial soil grids), Directorate of Economics and Statistics (DES) / ICRISAT district crop statistics, and NASA POWER agro-climatology.
+* **Simulated IoT Payloads:** Files in `data/iot_simulation/` contain synthetic Wokwi ESP32 JSON payloads (`{"farm_id":"F001","soil_ph":6.20,"soil_moisture":65}`) used solely to validate schema ingestion and are strictly excluded from model training and evaluation.
+
+---
 
 ## Citation
 
-If you use this codebase or processed data profiles, please cite our *IJIES* article:
-
-> B. Nakhuva and P. Gite, "An Evidence-Aware Adaptive Framework for Multi-Source Agricultural State Estimation and Explainable Crop Suitability Under Temporal Drift," *International Journal of Intelligent Engineering and Systems (IJIES)*, 2026.
+```bibtex
+@article{Nakhuva2027EvidenceAware,
+  author  = {Nakhuva, Bhumi H. and Jethva, Harikrishna B.},
+  title   = {An Evidence-Aware Adaptive Framework for Multi-Source Agricultural State Estimation and Explainable Crop Suitability Under Temporal Drift},
+  journal = {International Journal of Intelligent Engineering and Systems},
+  year    = {2027},
+  note    = {Manuscript ID: 20267076}
+}
+```
