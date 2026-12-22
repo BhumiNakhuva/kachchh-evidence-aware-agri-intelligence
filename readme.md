@@ -91,3 +91,8 @@ Run `notebooks/01_Data_Harmonization_and_State_Estimation.ipynb` followed by `no
   note    = {Manuscript ID: 20267076}
 }
 ```
+
+### Methodological Notes (4th Revision Alignment)
+- **State Estimation (Table 2):** Clean-fit Direct PCA and Clean-fit OLS (`S0`) recover the exact same affine mapping and are reported as `Direct PCA / Clean-fit OLS (S0)`. The noise-bounded linear baseline is a separate `Denoising OLS (S0, trained on corrupted inputs)` model. All seven quality descriptors (`Q1`–`Q7`) in `S1` are recomputed strictly from unmasked attributes after masking (zero leakage).
+- **Crop Suitability (Eq. 8 & Table 6):** Historical compatibility `H_c` uses floor-bounded min–max normalization: `H_c = 0.1 + 0.9 * (y_bar - y_min) / (y_max - y_min)` in `[0.1, 1.0]`. Soil pH uses the single SHC `Alkaline (>7.5)` category without subdividing `7.5–8.2`.
+- **Temporal Adaptation (Tables 8–9 & Fig. 7):** Evaluation (2004–2012) follows a **retrospective end-of-season conditional (hindcast)** prequential protocol using realized seasonal weather before harvest label release (`Oct 31` Kharif; `Mar 31, t+1` Rabi). The 3-update periodic comparator (`Periodic 3-Update (K=3)`) is an **unequal-budget** comparison against the 2 effective in-horizon drift-triggered updates (+1 terminal post-horizon audit trigger in 2012).
