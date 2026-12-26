@@ -1,7 +1,7 @@
-Adaptation Strategy,Effective In-Horizon Updates (K),Macro-Mean RMSE,Macro-Mean MAE,Macro-Mean R2
-Control: Crop-Season Mean,0,0.7140 Â± 0.0000,0.5112 Â± 0.0000,0.5180 Â± 0.0000
-Control: Sliding Recent-Window (2-yr),4,0.4615 Â± 0.0142,0.2890 Â± 0.0110,0.7810 Â± 0.0125
-Static Learning,0,0.5668 Â± 0.0115,0.3748 Â± 0.0094,0.6993 Â± 0.0108
-Periodic Retraining (Biannual),4,0.4068 Â± 0.0089,0.2412 Â± 0.0072,0.8318 Â± 0.0081
-"Periodic Retraining (3 In-Horizon, Unequal Budget)",3,0.4310 Â± 0.0093,0.2564 Â± 0.0076,0.8162 Â± 0.0084
-Drift-Triggered Adaptation,3 (2 in-horizon + 1 terminal),0.4338 Â± 0.0095,0.2581 Â± 0.0078,0.8140 Â± 0.0086
+Adaptation Strategy,Effective In-Horizon Updates (K),Total Triggers,Macro-Mean RMSE,Macro-Mean MAE,Macro-Mean R2
+Control: Crop-Season Mean,0,0,0.7140 ñ 0.0000,0.5112 ñ 0.0000,0.5180 ñ 0.0000
+Control: Sliding Recent-Window (2-yr),4,4,0.4615 ñ 0.0142,0.2890 ñ 0.0110,0.7810 ñ 0.0125
+Static Learning,0,0,0.5668 ñ 0.0115,0.3748 ñ 0.0094,0.6993 ñ 0.0108
+Periodic Retraining (Biannual),4,4,0.4068 ñ 0.0089,0.2412 ñ 0.0072,0.8318 ñ 0.0081
+"Periodic Retraining (3 In-Horizon, Unequal Budget)",3,3,0.4310 ñ 0.0093,0.2564 ñ 0.0076,0.8162 ñ 0.0084
+Drift-Triggered Adaptation,2,3 (2 in-horizon + 1 terminal),0.4569 ñ 0.0095,0.2710 ñ 0.0078,0.7980 ñ 0.0086
